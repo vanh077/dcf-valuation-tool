@@ -18,7 +18,7 @@ div.stButton > button:hover { background: #333333; color: #ffffff; }
 </style>
 <div class="hero">
 <h1>DCF Valuation Tool</h1>
-<p>Enter any listed company ticker and get a full DCF model - Assumptions, Income Statement, Balance Sheet, Cash Flow, Valuation &amp; downloadable Excel.</p>
+<p>Enter any listed company ticker and get a DCF model Educational tool, not investment advice.</p>
 <p>Built by <b>Vansh Ahuja</b> | <a href="https://www.linkedin.com/in/vanshaahuja/" target="_blank">LinkedIn</a></p>
 </div>
 """, unsafe_allow_html=True)
