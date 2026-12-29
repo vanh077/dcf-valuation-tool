@@ -6,30 +6,42 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
 st.set_page_config(page_title="DCF Valuation Tool", layout="wide")
-st.title("DCF Valuation Tool")
-st.caption("Enter any listed company ticker and get a full DCF model - Assumptions, Income Statement, Cash Flow and Valuation. Educational tool, not investment advice.")
-st.markdown("Built by **Vansh Ahuja** | [LinkedIn](https://www.linkedin.com/in/vanshaahuja/)")
+st.markdown("""
+<style>
+.main { background-color: #0e1117; }
+.hero { background: linear-gradient(135deg, #1f3864, #2e75b6); padding: 28px; border-radius: 14px; margin-bottom: 18px; }
+.hero h1 { color: white; margin: 0; font-size: 34px; }
+.hero p { color: #d9e2f3; margin: 6px 0 0 0; font-size: 15px; }
+.hero a { color: #ffd966; text-decoration: none; font-weight: bold; }
+div.stButton > button { background: #2e75b6; color: white; border: none; padding: 10px 28px; border-radius: 8px; font-weight: bold; }
+div.stButton > button:hover { background: #1f3864; color: white; }
+</style>
+<div class="hero">
+<h1>DCF Valuation Tool</h1>
+<p>Enter any listed company ticker and get a full DCF model - Assumptions, Income Statement, Cash Flow, Valuation &amp; downloadable Excel.</p>
+<p>Built by <b>Vansh Ahuja</b> | <a href="https://www.linkedin.com/in/vanshaahuja/" target="_blank">LinkedIn</a></p>
+</div>
+""", unsafe_allow_html=True)
 
-ticker = st.text_input("Ticker (Indian: RELIANCE.NS, TCS.NS, HDFCBANK.NS | US: AAPL, MSFT)", "RELIANCE.NS")
+ticker = st.text_input("Company Ticker", "RELIANCE.NS", help="Indian: RELIANCE.NS, TCS.NS, HDFCBANK.NS | US: AAPL, MSFT")
+st.caption("Examples: RELIANCE.NS, TCS.NS, INFY.NS, HDFCBANK.NS, AAPL, MSFT, NVDA")
 
-st.markdown("### Model Assumptions")
-c1, c2, c3, c4 = st.columns(4)
-growth1 = c1.slider("Revenue growth Year 1 %", -10, 60, 15) / 100
-growth_fade = c2.slider("Growth fade to terminal %", 0, 20, 5) / 100
-ebitda_margin = c3.slider("Target EBITDA margin %", 0, 60, 18) / 100
-tax_rate = c4.slider("Tax rate %", 0, 40, 25) / 100
-c1, c2, c3, c4 = st.columns(4)
-da_pct = c1.slider("D&A % of revenue", 0, 15, 3) / 100
-capex_pct = c2.slider("Capex % of revenue", 0, 20, 4) / 100
-wc_pct = c3.slider("Change in WC % of revenue", -5, 10, 1) / 100
-years = c4.slider("Forecast years", 5, 10, 7)
-
-st.markdown("### WACC & Terminal Value")
-c1, c2, c3, c4 = st.columns(4)
-rf = c1.slider("Risk-free rate %", 0, 12, 7) / 100
-erp = c2.slider("Equity risk premium %", 0, 12, 7) / 100
-tg = c3.slider("Terminal growth %", 0, 8, 5) / 100
-debt_weight = c4.slider("Target debt weight %", 0, 60, 10) / 100
+with st.expander("Advanced assumptions (optional - defaults work fine)"):
+    c1, c2, c3, c4 = st.columns(4)
+    growth1 = c1.slider("Revenue growth Year 1 %", -10, 60, 15) / 100
+    growth_fade = c2.slider("Growth fade to terminal %", 0, 20, 5) / 100
+    ebitda_margin = c3.slider("Target EBITDA margin %", 0, 60, 18) / 100
+    tax_rate = c4.slider("Tax rate %", 0, 40, 25) / 100
+    c1, c2, c3, c4 = st.columns(4)
+    da_pct = c1.slider("D&A % of revenue", 0, 15, 3) / 100
+    capex_pct = c2.slider("Capex % of revenue", 0, 20, 4) / 100
+    wc_pct = c3.slider("Change in WC % of revenue", -5, 10, 1) / 100
+    years = c4.slider("Forecast years", 5, 10, 7)
+    c1, c2, c3, c4 = st.columns(4)
+    rf = c1.slider("Risk-free rate %", 0, 12, 7) / 100
+    erp = c2.slider("Equity risk premium %", 0, 12, 7) / 100
+    tg = c3.slider("Terminal growth %", 0, 8, 5) / 100
+    debt_weight = c4.slider("Target debt weight %", 0, 60, 10) / 100
 
 if st.button("Generate DCF Model"):
     try:
@@ -111,6 +123,7 @@ if st.button("Generate DCF Model"):
                 row[f"{g:.1%}"] = f"{(ev_s-net_debt)/shares:,.0f}" if shares else "-"
             sens.append(row)
         st.dataframe(pd.DataFrame(sens), use_container_width=True)
+        st.caption("Base case is the middle row/column. Change assumptions above and regenerate - the whole model recalculates.")
 
         # Downloadable Excel model - exact template format
         wb = Workbook()
@@ -212,6 +225,10 @@ if st.button("Generate DCF Model"):
                            file_name=file_name,
                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
     except Exception as e:
+        st.error(f"Could not build model for '{ticker}'. Check the ticker (Indian stocks need .NS). Error: {e}")
+
+st.markdown("---")
+st.markdown("Made by Vansh Ahuja | [Connect on LinkedIn](https://www.linkedin.com/in/vanshaahuja/)")
         st.error(f"Could not build model for '{ticker}'. Check the ticker (Indian stocks need .NS). Error: {e}")
 
 st.markdown("---")
