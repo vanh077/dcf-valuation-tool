@@ -229,7 +229,3 @@ if st.button("Generate DCF Model"):
 
 st.markdown("---")
 st.markdown("Made by Vansh Ahuja | [Connect on LinkedIn](https://www.linkedin.com/in/vanshaahuja/)")
-        st.error(f"Could not build model for '{ticker}'. Check the ticker (Indian stocks need .NS). Error: {e}")
-
-st.markdown("---")
-st.markdown("Made by Vansh Ahuja | [Connect on LinkedIn](https://www.linkedin.com/in/vanshaahuja/)")
