@@ -22,6 +22,10 @@ div.stButton > button { background: #00d4b8; color: #04120f; border: none; paddi
 div.stButton > button:hover { background: #00f0d0; color: #04120f; }
 div.stDownloadButton > button { background: #ffb020; color: #1a1200; border: none; border-radius: 4px; font-weight: bold; }
 h1, h2, h3 { color: #f2f7fb !important; font-family: "Consolas", monospace !important; }
+section[data-testid="stSidebar"] { background: #0a111c; border-right: 1px solid #17303f; }
+section[data-testid="stSidebar"] label { color: #93a7ba !important; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+div[data-testid="stNumberInput"] input { background: #0d1622; color: #00e6c3; border: 1px solid #1c3a4a; font-family: monospace; font-weight: bold; }
+.side-head { color:#00e6c3; font-weight:bold; letter-spacing:2px; font-size:13px; border-bottom:1px solid #17303f; padding:14px 0 6px; margin-bottom:8px; text-transform:uppercase; }
 </style>
 <div class="hero">
 <h1>DCF Valuation Tool</h1>
@@ -34,22 +38,26 @@ h1, h2, h3 { color: #f2f7fb !important; font-family: "Consolas", monospace !impo
 ticker = st.text_input("Company Ticker", "RELIANCE.NS", help="Indian: RELIANCE.NS, TCS.NS, HDFCBANK.NS | US: AAPL, MSFT")
 st.caption("Examples: RELIANCE.NS, TCS.NS, INFY.NS, HDFCBANK.NS, AAPL, MSFT, NVDA")
 
-with st.expander("Advanced assumptions (optional - defaults work fine)"):
-    c1, c2, c3, c4 = st.columns(4)
-    growth1 = c1.slider("Revenue growth Year 1 %", -10, 60, 15) / 100
-    growth_fade = c2.slider("Growth fade to terminal %", 0, 20, 5) / 100
-    ebitda_margin = c3.slider("Target EBITDA margin %", 0, 60, 18) / 100
-    tax_rate = c4.slider("Tax rate %", 0, 40, 25) / 100
-    c1, c2, c3, c4 = st.columns(4)
-    da_pct = c1.slider("D&A % of revenue", 0, 15, 3) / 100
-    capex_pct = c2.slider("Capex % of revenue", 0, 20, 4) / 100
-    wc_pct = c3.slider("Change in WC % of revenue", -5, 10, 1) / 100
-    years = c4.slider("Forecast years", 5, 10, 7)
-    c1, c2, c3, c4 = st.columns(4)
-    rf = c1.slider("Risk-free rate %", 0, 12, 7) / 100
-    erp = c2.slider("Equity risk premium %", 0, 12, 7) / 100
-    tg = c3.slider("Terminal growth %", 0, 8, 5) / 100
-    debt_weight = c4.slider("Target debt weight %", 0, 60, 10) / 100
+with st.sidebar:
+    st.markdown("<div class='side-head'>Assumptions</div>", unsafe_allow_html=True)
+    st.markdown("<div class='side-head'>Forecast</div>", unsafe_allow_html=True)
+    growth1 = st.number_input("Revenue growth Year 1 %", -10.0, 60.0, 15.0, step=0.5) / 100
+    growth_fade = st.number_input("Growth fade to terminal %", 0.0, 20.0, 5.0, step=0.5) / 100
+    years = st.number_input("Forecast years", 5, 10, 7, step=1)
+    st.markdown("<div class='side-head'>Margins & Costs</div>", unsafe_allow_html=True)
+    ebitda_margin = st.number_input("Target EBITDA margin %", 0.0, 60.0, 18.0, step=0.5) / 100
+    tax_rate = st.number_input("Tax rate %", 0.0, 40.0, 25.0, step=0.5) / 100
+    da_pct = st.number_input("D&A % of revenue", 0.0, 15.0, 3.0, step=0.5) / 100
+    capex_pct = st.number_input("Capex % of revenue", 0.0, 20.0, 4.0, step=0.5) / 100
+    wc_pct = st.number_input("Change in WC % of revenue", -5.0, 10.0, 1.0, step=0.5) / 100
+    st.markdown("<div class='side-head'>WACC (CAPM)</div>", unsafe_allow_html=True)
+    rf = st.number_input("Risk-free rate %", 0.0, 12.0, 7.0, step=0.1) / 100
+    erp = st.number_input("Equity risk premium %", 0.0, 12.0, 7.0, step=0.1) / 100
+    debt_weight = st.number_input("Target debt weight %", 0.0, 60.0, 10.0, step=1.0) / 100
+    st.caption("Beta, revenue, shares, debt & cash auto-fetch from ticker.")
+    st.markdown("<div class='side-head'>Terminal Value</div>", unsafe_allow_html=True)
+    tg = st.number_input("Terminal growth %", 0.0, 8.0, 5.0, step=0.1) / 100
+    st.caption("Defaults work fine - change only if you know the company.")
 
 if st.button("Generate DCF Model"):
     try:
@@ -394,4 +402,3 @@ if st.button("Generate DCF Model"):
 
 st.markdown("---")
 st.markdown("Made by Vansh Ahuja | [Connect on LinkedIn](https://www.linkedin.com/in/vanshaahuja/)")
-
