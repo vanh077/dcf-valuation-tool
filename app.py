@@ -8,24 +8,24 @@ from openpyxl.styles import Font, PatternFill
 st.set_page_config(page_title="DCF Valuation Tool", layout="wide")
 st.markdown("""
 <style>
-.stApp { background: #070b10; color: #d7e3ee; font-family: "Consolas", "SF Mono", monospace; }
-.main { background-color: #070b10; }
-.hero { background: linear-gradient(135deg, #0b1220 0%, #071018 100%); border: 1px solid #12333d; border-left: 5px solid #00d4b8; padding: 26px 28px; border-radius: 6px; margin-bottom: 18px; box-shadow: 0 0 24px rgba(0,212,184,0.12); }
-.hero h1 { color: #f2f7fb; margin: 0; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; }
-.hero h1::after { content: " ▮"; color: #00d4b8; }
-.hero p { color: #93a7ba; margin: 6px 0 0 0; font-size: 14px; }
-.hero a { color: #00d4b8; text-decoration: none; font-weight: bold; }
-label, .stMarkdown, .stCaption { color: #c9d8e6 !important; }
-div[data-testid="stTextInput"] input { background: #0d1622; color: #00e6c3; border: 1px solid #1c3a4a; border-radius: 4px; font-family: monospace; font-weight: bold; }
-div[data-testid="stExpander"] { background: #0b1220; border: 1px solid #17303f; border-radius: 6px; }
-div.stButton > button { background: #00d4b8; color: #04120f; border: none; padding: 10px 28px; border-radius: 4px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
-div.stButton > button:hover { background: #00f0d0; color: #04120f; }
-div.stDownloadButton > button { background: #ffb020; color: #1a1200; border: none; border-radius: 4px; font-weight: bold; }
-h1, h2, h3 { color: #f2f7fb !important; font-family: "Consolas", monospace !important; }
-section[data-testid="stSidebar"] { background: #0a111c; border-right: 1px solid #17303f; }
-section[data-testid="stSidebar"] label { color: #93a7ba !important; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
-div[data-testid="stNumberInput"] input { background: #0d1622; color: #00e6c3; border: 1px solid #1c3a4a; font-family: monospace; font-weight: bold; }
-.side-head { color:#00e6c3; font-weight:bold; letter-spacing:2px; font-size:13px; border-bottom:1px solid #17303f; padding:14px 0 6px; margin-bottom:8px; text-transform:uppercase; }
+.stApp { background: #0a0a0a; color: #e8e8e8; font-family: "Consolas", "SF Mono", monospace; }
+.main { background-color: #0a0a0a; }
+.hero { background: linear-gradient(135deg, #141414 0%, #101010 100%); border: 1px solid #2e2e2e; border-left: 5px solid #d8d3c8; padding: 26px 28px; border-radius: 6px; margin-bottom: 18px; box-shadow: 0 0 24px rgba(216,211,200,0.10); }
+.hero h1 { color: #fafafa; margin: 0; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; }
+.hero h1::after { content: " ▮"; color: #d8d3c8; }
+.hero p { color: #a3a3a3; margin: 6px 0 0 0; font-size: 14px; }
+.hero a { color: #d8d3c8; text-decoration: none; font-weight: bold; }
+label, .stMarkdown, .stCaption { color: #e5e5e5 !important; }
+div[data-testid="stTextInput"] input { background: #1a1a1a; color: #ece7dd; border: 1px solid #383838; border-radius: 4px; font-family: monospace; font-weight: bold; }
+div[data-testid="stExpander"] { background: #141414; border: 1px solid #2e2e2e; border-radius: 6px; }
+div.stButton > button { background: #d8d3c8; color: #111111; border: none; padding: 10px 28px; border-radius: 4px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+div.stButton > button:hover { background: #f5f0e6; color: #111111; }
+div.stDownloadButton > button { background: #ece7dd; color: #111111; border: none; border-radius: 4px; font-weight: bold; }
+h1, h2, h3 { color: #fafafa !important; font-family: "Consolas", monospace !important; }
+section[data-testid="stSidebar"] { background: #111111; border-right: 1px solid #2e2e2e; }
+section[data-testid="stSidebar"] label { color: #a3a3a3 !important; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+div[data-testid="stNumberInput"] input { background: #1a1a1a; color: #ece7dd; border: 1px solid #383838; font-family: monospace; font-weight: bold; }
+.side-head { color:#ece7dd; font-weight:bold; letter-spacing:2px; font-size:13px; border-bottom:1px solid #2e2e2e; padding:14px 0 6px; margin-bottom:8px; text-transform:uppercase; }
 </style>
 <div class="hero">
 <h1>DCF Valuation Tool</h1>
@@ -106,14 +106,14 @@ if st.button("Generate DCF Model"):
         # Site display - exact Zepto template style
         def fmt(x): return f"({abs(x):,.0f})" if x < 0 else f"{x:,.0f}"
         def tbl(title, subtitle, headers, body):
-            html = f"<div style='background:#0d1b2e;color:#00e6c3;padding:9px 12px;font-weight:bold;font-size:16px;letter-spacing:1px;text-transform:uppercase;border-left:4px solid #00d4b8;border-bottom:1px solid #1c3a4a'>{title}</div>"
-            html += f"<div style='font-style:italic;color:#7d94a9;font-size:12px;margin:4px 0 10px'>{subtitle}</div>"
-            html += "<table style='width:100%;border-collapse:collapse;font-size:13px;background:#0a111c;color:#d7e3ee;font-family:Consolas,monospace'>"
+            html = f"<div style='background:#1c1c1c;color:#ece7dd;padding:9px 12px;font-weight:bold;font-size:16px;letter-spacing:1px;text-transform:uppercase;border-left:4px solid #d8d3c8;border-bottom:1px solid #383838'>{title}</div>"
+            html += f"<div style='font-style:italic;color:#8a8a8a;font-size:12px;margin:4px 0 10px'>{subtitle}</div>"
+            html += "<table style='width:100%;border-collapse:collapse;font-size:13px;background:#111111;color:#e8e8e8;font-family:Consolas,monospace'>"
             html += "<tr><th style='text-align:left;padding:5px'></th>" + "".join(
-                f"<th style='background:#10243d;color:#9fd8ff;padding:6px;text-align:right;border-bottom:1px solid #1c3a4a'>{h}</th>" for h in headers) + "</tr>"
+                f"<th style='background:#262626;color:#f5f0e6;padding:6px;text-align:right;border-bottom:1px solid #383838'>{h}</th>" for h in headers) + "</tr>"
             for row in body:
                 if row[0].startswith("SECTION:"):
-                    html += f"<tr><td colspan='{len(headers)+1}' style='background:#0f2b33;color:#00e6c3;font-weight:bold;padding:6px;letter-spacing:1px;text-transform:uppercase;font-size:12px'>{row[0][8:]}</td></tr>"
+                    html += f"<tr><td colspan='{len(headers)+1}' style='background:#222222;color:#ece7dd;font-weight:bold;padding:6px;letter-spacing:1px;text-transform:uppercase;font-size:12px'>{row[0][8:]}</td></tr>"
                 else:
                     bold = row[0].startswith("BOLD:")
                     label = row[0][5:] if bold else row[0]
@@ -122,8 +122,8 @@ if st.button("Generate DCF Model"):
                         style = "padding:4px;text-align:right;"
                         if bold: style += "font-weight:bold;"
                         elif isinstance(v, str) and v.startswith("YELLOW:"):
-                            v = v[7:]; style += "background:#ffb020;color:#1a1200;font-weight:bold;"
-                        else: style += "color:#a8c7de;"
+                            v = v[7:]; style += "background:#ece7dd;color:#111111;font-weight:bold;"
+                        else: style += "color:#d4d4d4;"
                         html += f"<td style='{style}'>{v}</td>"
                     html += "</tr>"
             html += "</table><br>"
